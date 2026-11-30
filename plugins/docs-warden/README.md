@@ -38,7 +38,7 @@ they rot.
   `fabflows-tickets:ticket`, which asks the user to re-approve the spec, and writes
   nothing to `docs/`. With no link, it adds one or two sentences of reasoning beside
   the rule in `docs/CONVENTIONS.md`, or in arc42 section 9 when it shapes the whole
-  system; anything smaller goes in the pull request. "Why did we choose X" reads the
+  system. Anything smaller goes in the pull request. "Why did we choose X" reads the
   docs, then `git log`, the tickets its `Refs:` trailers name, and the pull request,
   and answers without writing anything unless asked.
 
@@ -116,7 +116,7 @@ scanned by `phi-secrets`, and makes the `legacy-runlog` audit row warn (never fa
 until it is gone. Move any open entries to the linked ticket as comments, per
 `fabflows-tickets:ticket`, by hand, then delete both, and drop the README's row for
 the run log. A repository that lists `docs/RUNLOG.md` in `extra_files` still has it
-required as a plain file; remove that entry too.
+required as a plain file. Remove that entry too.
 
 ## Migrating from 0.x
 

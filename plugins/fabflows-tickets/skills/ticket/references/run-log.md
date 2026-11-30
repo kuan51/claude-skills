@@ -10,7 +10,7 @@ request description.
   expect.
 - After it, post one comment starting `CONFIRMED:`, `FAILED:` or `SKIPPED:`. CONFIRMED and
   FAILED name the exact command or check in backticks, so anyone can re-run it. SKIPPED
-  says why the check did not run; a silent gap is worse than an admitted one.
+  says why the check did not run. A silent gap is worse than an admitted one.
 
 ```text
 PLANNED: rotate the hub service account credential with `az ad app credential reset --id <app-id>`; expect the 15:00 UTC health check to stay green.

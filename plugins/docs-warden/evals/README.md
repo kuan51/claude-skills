@@ -38,8 +38,8 @@ Every Tier 1 case, positive and negative alike, runs against a seeded fixture re
 seeded deliberately: in an empty workspace there is no CODEOWNERS or glossary for
 a near-miss prompt to collide with, so a quiet skill proves nothing. Tier 2 needs the
 sandbox because the runner refuses to hand Claude a shell unconfined. Native Windows has no sandbox back end; the runner says so and scores
-the case 0. On Windows the runner also warns it cannot seal the workspace after a run,
-so treat native results as advisory for anything the plugin wrote.
+the case 0. On Windows the runner also warns it cannot seal the workspace after a run, so
+treat native results as advisory for anything the plugin wrote.
 
 ## Prerequisites
 

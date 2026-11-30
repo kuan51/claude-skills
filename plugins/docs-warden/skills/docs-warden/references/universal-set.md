@@ -92,8 +92,8 @@ disclosure policy.
 
 Two controls, spelled differently by every hosting platform, so they are
 declared rather than assumed. `forge:` in `.docs-warden.yml` selects the
-spelling; omitting it means `github`, which is what every repository scaffolded
-so far assumes.
+spelling; omitting it means `github`, which is what every repository
+scaffolded so far assumes.
 
 | `forge:` | Required |
 |---|---|
