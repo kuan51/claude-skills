@@ -24,9 +24,9 @@ concepts: [Order, Payment]
   column comes from. A name that is not in the model, or a domain concept no
   document names, is an `ontology` warning.
 
-`README.md` and `docs/RUNLOG.md` are exempt: a README with a YAML block at the top
-renders badly on GitHub, and the run log is append-only by nature. The rotated
-archives under `docs/runlog/` are exempt too.
+`README.md` is exempt: a README with a YAML block at the top renders badly on
+GitHub. A `docs/RUNLOG.md` or `docs/runlog/` left over from 1.x is exempt too:
+the `legacy-runlog` audit row asks for its deletion instead.
 
 ## README.md
 
@@ -92,8 +92,8 @@ disclosure policy.
 
 Two controls, spelled differently by every hosting platform, so they are
 declared rather than assumed. `forge:` in `.docs-warden.yml` selects the
-spelling; omitting it means `github`, which is what every repository scaffolded
-so far assumes.
+spelling; omitting it means `github`, which is what every repository
+scaffolded so far assumes.
 
 | `forge:` | Required |
 |---|---|

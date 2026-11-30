@@ -8,6 +8,13 @@ per-plugin history until entries are recorded here going forward.
 
 ### Added
 
+- **fabflows-tickets 1.2.0** -- the ticket skill gains a "Run log" section. For an action git
+  cannot see (a deploy, a migration, a credential rotation, a live script, a skipped check),
+  Claude posts one ticket comment starting `PLANNED:` before it and one starting `CONFIRMED:`,
+  `FAILED:` or `SKIPPED:` after; CONFIRMED and FAILED name the exact command or check in
+  backticks. Standing permission covers these comments on a confirmed link. Spec text, status
+  and progress notes still never go in comments, and no comment carries a secret or PHI.
+
 - **fabflows 2.1.0** -- the guard trims a worker's test output to its failures. A worker's plain
   test run (`npm test`, `node --test`, `pytest`, `go test`, `cargo test`, `bats` and a few more,
   with only path arguments inside the worktree) in a `.claude/worktrees/` worktree is rewritten
@@ -302,6 +309,17 @@ per-plugin history until entries are recorded here going forward.
   packages.
 
 ### Changed
+
+- **docs-warden 2.0.0 (breaking)** -- the run log is gone. No archetype requires, scaffolds
+  or shape-checks `docs/RUNLOG.md`; `RUNLOG.md.tmpl` and `freshness.py`'s run-log shape,
+  stray-file and rotation warnings are removed. Operational actions that leave no commit go in
+  the linked ticket as comments per `fabflows-tickets:ticket`, or with no tracker in the pull
+  request description. On a branch with a confirmed ticket link, `decide` records a decision in
+  the ticket's Decisions section instead of `docs/`, and "why did we choose X" also reads the
+  tickets named by `Refs:` trailers. A leftover `docs/RUNLOG.md` or `docs/runlog/` stays exempt
+  from front matter, is still scanned for PHI and secrets, and makes a new `legacy-runlog` row
+  warn, never fail. A `docs/RUNLOG.md` listed in `extra_files` is still required. See
+  "Migrating from 1.x" in the plugin README.
 
 - **fabflows 2.0.3** -- a build-loop round that sweeps callees now runs its spec lens at high
   effort, not xhigh (#227), so every build-loop reviewer runs at high. The spec lens stopped

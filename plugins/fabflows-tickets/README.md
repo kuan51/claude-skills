@@ -52,6 +52,10 @@ On Linear it attaches the PR to the issue with `save_issue`.
 When the PR opens, Claude also assigns the PR, and an unassigned ticket, to the developer
 the MCP server or `gh` is signed in as. It adds that user rather than replacing anyone, and
 asks you before taking a ticket someone else holds.
+An action git cannot see, such as a deploy, a migration, a credential rotation, a live
+script or a skipped check, is logged on the ticket as two comments: `PLANNED:` before it,
+then `CONFIRMED:`, `FAILED:` or `SKIPPED:` after, naming the exact command or check. This
+replaces the `docs/RUNLOG.md` that docs-warden 1.x asked for.
 
 **Hooks.** `hooks/ticket.js` keeps a per-branch link: one state file per branch under
 `fabflows/tickets` in the common git dir (`git rev-parse --git-common-dir`), named by a hash

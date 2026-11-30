@@ -47,6 +47,20 @@ test('ticket assigns the PR and the linked ticket to the MCP user', () => {
   ], 'ticket/SKILL.md The pull request');
 });
 
+test('ticket logs actions git cannot see as PLANNED then outcome comments', () => {
+  // SKILL.md sits at the compaction cap, so it points at the reference that holds the rules.
+  const ticket = read(PLUGIN, 'skills', 'ticket', 'SKILL.md');
+  has(ticket, ['## Run log', 'references/run-log.md', 'the only comments are the Run log and one at close'], 'ticket/SKILL.md');
+  const RUN_LOG = path.join('skills', 'ticket', 'references', 'run-log.md');
+  has(read(PLUGIN, RUN_LOG).replace(/\s+/g, ' '), [
+    'action git cannot see', 'deploy', 'data migration', 'credential rotation', 'live system', 'skipped check',
+    'one comment starting `PLANNED:`', 'one comment starting `CONFIRMED:`, `FAILED:` or `SKIPPED:`',
+    'CONFIRMED and FAILED name the exact command or check in backticks',
+    'Standing permission covers these comments on a confirmed link',
+    'Spec text, status and progress notes still never go in comments', 'No secrets or PHI in a comment',
+  ], RUN_LOG);
+});
+
 // The steps brainstorming used to carry, and the section of ticket/SKILL.md that points at them.
 const FROM_BRAINSTORMING = path.join('skills', 'ticket', 'references', 'spec-from-brainstorming.md');
 const fromBrainstormingSection = () => {

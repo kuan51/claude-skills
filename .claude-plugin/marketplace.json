@@ -26,7 +26,7 @@
     {
       "name": "docs-warden",
       "description": "Keeps repository documentation consistent and honest. Scaffolds a document set scaled by repo archetype, audits for missing, stale or off-standard docs, and regenerates generated docs so drift from the code is reported, not discovered. Ships a plain-English Vale style, a domain-model skill, and optional compliance overlays (IEC 62304, OSPS Baseline, EU CRA, NIST SSDF) that describe document structure only and never invent regulatory content.",
-      "version": "1.0.2",
+      "version": "2.0.0",
       "source": "./plugins/docs-warden",
       "author": {
         "name": "claude-skills"
@@ -44,7 +44,7 @@
     {
       "name": "fabflows-tickets",
       "description": "Companion to fabflows. Keeps each fabflows spec in a GitHub Issues, Jira or Linear ticket and writes audit trace reports. A hook links a branch to its ticket, requires Refs and Spec commit trailers and the ticket key in the PR title, and reminds Claude to update the ticket after a push, PR creation and merge. Requires fabflows 2.x.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "source": "./plugins/fabflows-tickets",
       "author": {
         "name": "claude-skills"

@@ -1,6 +1,6 @@
 ---
 name: docs-warden
-description: Maintain repository documentation consistently across a repo or a fleet of them. Use when scaffolding docs for a repo, auditing documentation, checking what docs are missing or stale, updating docs after a code change, or when the human asks to record a decision or why something was chosen. Triggers on README, docs folder, CONVENTIONS, RUNLOG, GLOSSARY, SECURITY.md, CODEOWNERS, "document this repo", "set up documentation", "scaffold docs", "audit our docs", "what's missing from our docs", "is this repo compliant", "docs are out of date", "the README is wrong", and on "record a decision" and "why did we choose". Also triggers on any request to create, review, or fix repository documentation even when the word documentation is not used.
+description: Maintain repository documentation consistently across a repo or a fleet of them. Use when scaffolding docs for a repo, auditing documentation, checking what docs are missing or stale, updating docs after a code change, or when the human asks to record a decision or why something was chosen. Triggers on README, docs folder, CONVENTIONS, GLOSSARY, SECURITY.md, CODEOWNERS, "document this repo", "set up documentation", "scaffold docs", "audit our docs", "what's missing from our docs", "is this repo compliant", "docs are out of date", "the README is wrong", and on "record a decision" and "why did we choose". Also triggers on any request to create, review, or fix repository documentation even when the word documentation is not used.
 ---
 
 # Docs Warden
@@ -33,9 +33,10 @@ brand or style guide, that owns them.
    never `pass`.
 3. **No PHI, no real patient data, no secrets** in any template, fixture, or
    example. Synthetic data only.
-4. **Do not write to the target repo's `docs/RUNLOG.md`.** Git already records
-   document edits through the commit and the PR. The run log is for operational actions that
-   don't leave a commit behind. Duplicating doc edits there only makes it grow.
+4. **Never write a run log.** Git already records document edits through the
+   commit and the PR. Operational actions that leave no commit behind go in the
+   linked ticket as comments, per `fabflows-tickets:ticket`; with no tracker, in
+   the pull request description. This skill writes neither.
 
 ## Modes
 
@@ -57,9 +58,6 @@ Triggered by "scaffold docs," "set up documentation," "document this repo."
 3. Write `.docs-warden.yml`.
 4. Create only the **missing** files from `assets/templates/`. Never overwrite an
    existing document. List what you skipped and why.
-   - **`it-tooling` and `firmware` only:** create `docs/RUNLOG.md` from
-     `RUNLOG.md.tmpl`, and add a row for it ("What was done outside git") to
-     the README's documentation table. Other archetypes get neither.
    - **For every standard confirmed in step 2, also create its missing artifacts**
      from `assets/standards/<id>/`. Without this the audit in step 6 reports every
      overlay artifact as missing. A path two standards share has one template, in
@@ -137,12 +135,16 @@ documented behavior.
 
 Triggered when a request says "record a decision" or "why did we choose" something.
 
-- **Record a decision:** add one or two sentences of reasoning beside the rule in
+- **Record a decision:** on a branch with a confirmed ticket link, add the line
+  to the ticket's Decisions section through `fabflows-tickets:ticket`, which
+  requires the user to re-approve the spec, and write nothing to `docs/`. With no
+  link, add one or two sentences of reasoning beside the rule in
   `docs/CONVENTIONS.md`, or in arc42 section 9 when it shapes the whole system.
   Anything smaller goes in the pull request description. No separate file, ID or
   index.
-- **Why did we choose X:** read the documents, then `git log` and the pull request
-  that made the change, and answer. Write nothing unless asked.
+- **Why did we choose X:** read the documents, then `git log`, the tickets named by
+  its `Refs:` trailers, and the pull request that made the change, and answer.
+  Write nothing unless asked.
 
 ## The universal set
 
@@ -153,7 +155,6 @@ Every repo, both worlds, gets these. Full specification in
 |------|-----|
 | `README.md` | Front door. Purpose, quick start, links into `docs/`. Root, because GitHub renders it nowhere else. |
 | `docs/CONVENTIONS.md` | Current state, and one or two sentences on why each rule is the rule. Edited in place, with no history kept. |
-| `docs/RUNLOG.md` | **Archetype-scoped:** `it-tooling` and `firmware` only (see `references/archetypes.md`). What happened outside git. Append-only, `PLANNED` then `CONFIRMED`. |
 | `docs/GLOSSARY.md` | Each approved term has exactly one meaning. |
 | `docs/SECURITY.md` | Reporting route and posture. GitHub reads it from `docs/` as well as the root. |
 | a change template | Forces docs into the same PR. Path depends on `forge:`. |
