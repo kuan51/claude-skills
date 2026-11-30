@@ -21,5 +21,4 @@ Invoke-CertRotation -HubName hub-lab-01 -WhatIf
 |----------|-----------------|
 | [CONVENTIONS.md](docs/CONVENTIONS.md) | How we do things here today |
 | [GLOSSARY.md](docs/GLOSSARY.md) | What our words mean |
-| [RUNLOG.md](docs/RUNLOG.md) | What was done outside git |
 | [docs/runbook.md](docs/runbook.md) | How to run a rotation |

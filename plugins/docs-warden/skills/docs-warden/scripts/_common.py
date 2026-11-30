@@ -23,12 +23,15 @@ FRONT_MATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 # they know anything about the repository.
 README = "README.md"
 CONVENTIONS = "docs/CONVENTIONS.md"
-RUNLOG = "docs/RUNLOG.md"
 GLOSSARY = "docs/GLOSSARY.md"
 SECURITY = "docs/SECURITY.md"
 DOMAIN_MODEL = "docs/architecture/domain-model.md"
-RUNLOG_ARCHIVE_DIR = "docs/runlog"
 MANIFEST = ".docs-warden.yml"
+# A 1.x project's run log and its quarterly archives. Nothing requires or
+# shape-checks them any more; audit warns while either exists, phi-secrets
+# still scans them. Run-log entries now go in the linked ticket.
+LEGACY_RUNLOG = "docs/RUNLOG.md"
+LEGACY_RUNLOG_ARCHIVE_DIR = "docs/runlog"
 # A 0.x project's decision ledger. Nothing requires, front-matter checks or
 # link checks it any more; audit warns while it exists, phi-secrets still scans it.
 LEGACY_DECISIONS_DIR = "docs/decisions"
@@ -216,15 +219,14 @@ def long_lived_docs(repo):
     docs = repo / "docs"
     if not docs.is_dir():
         return
-    exempt = {(repo / RUNLOG).resolve()}
-    archive = (repo / RUNLOG_ARCHIVE_DIR).resolve()
+    exempt = {(repo / LEGACY_RUNLOG).resolve()}
+    archive = (repo / LEGACY_RUNLOG_ARCHIVE_DIR).resolve()
     legacy = (repo / LEGACY_DECISIONS_DIR).resolve()
     for path in sorted(docs.rglob("*.md")):
         if path.name == "README.md":
             continue
-        # The run log is append-only and has no owner in the review sense: a
-        # review_by on it would be a promise about entries nobody may edit.
-        # Same for the rotated quarterly archives it spills into.
+        # A leftover run log and its archives are legacy-runlog's business: a
+        # review_by on them would be a promise about files due for deletion.
         if path.resolve() in exempt or archive in path.resolve().parents:
             continue
         if legacy in path.resolve().parents:

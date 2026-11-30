@@ -97,8 +97,11 @@ to the full results.
 ## Documentation
 
 Every pull request updates the affected documents or says why not.
-A decision's reason goes beside the rule it explains, or in the pull request description when
-it is smaller than that.
+A decision's reason goes in the linked ticket's Decisions section, through
+`fabflows-tickets:ticket`. With no linked ticket, it goes beside the rule it explains, or in the
+pull request description when it is smaller than that. An action git cannot see goes in the
+linked ticket as `PLANNED:` and then `CONFIRMED:`, `FAILED:` or `SKIPPED:` comments, or in the
+pull request description with no ticket; this repository keeps no run log file.
 
 ## Generated files
 

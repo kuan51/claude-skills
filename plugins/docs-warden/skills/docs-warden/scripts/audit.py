@@ -34,9 +34,9 @@ from _common import (
     GENERATED_MARKER,
     GLOSSARY,
     LEGACY_DECISIONS_DIR,
+    LEGACY_RUNLOG,
+    LEGACY_RUNLOG_ARCHIVE_DIR,
     README,
-    RUNLOG,
-    RUNLOG_ARCHIVE_DIR,
     UNIVERSAL_FILES,
     git,
     is_git_repo,
@@ -325,6 +325,21 @@ def check_legacy_decisions(repo):
         "legacy-decisions", "warn", f"{LEGACY_DECISIONS_DIR}/ exists.",
         "0.x leftover: fold what still matters into docs/CONVENTIONS.md and "
         "delete docs/decisions/ and docs/DECISIONS.md",
+    )
+
+
+def check_legacy_runlog(repo):
+    """A 1.x run log left behind. Warn, never fail, as legacy-decisions does."""
+    found = [p for p in (LEGACY_RUNLOG, LEGACY_RUNLOG_ARCHIVE_DIR + "/")
+             if (repo / p).exists()]
+    if not found:
+        return check("legacy-runlog", "skipped",
+                     f"No {LEGACY_RUNLOG} or {LEGACY_RUNLOG_ARCHIVE_DIR}/.", "")
+    return check(
+        "legacy-runlog", "warn", f"Still present: {', '.join(found)}.",
+        "1.x leftover: move open entries to the linked ticket as comments "
+        f"(fabflows-tickets:ticket) and delete {LEGACY_RUNLOG} and "
+        f"{LEGACY_RUNLOG_ARCHIVE_DIR}/",
     )
 
 
@@ -1062,6 +1077,7 @@ CHECKS = [
     ("required-files", lambda c: check_required_files(c.repo, c.config)),
     ("front-matter", lambda c: check_front_matter(c.repo)),
     ("legacy-decisions", lambda c: check_legacy_decisions(c.repo)),
+    ("legacy-runlog", lambda c: check_legacy_runlog(c.repo)),
     ("generated-docs",
      lambda c: check_generated_docs(c.repo, c.config, c.run_generators)),
     ("lint", lambda c: check_lint(c.repo)),

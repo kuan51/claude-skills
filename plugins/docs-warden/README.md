@@ -33,11 +33,20 @@ they rot.
 - **`audit`**: score a repo against the standard and report what is missing, stale,
   or off-standard. Never fixes silently.
 - **`maintain`**: find documents that drifted from changed code and propose edits.
-- **`decide`**: write the why. "Record a decision" adds one or two sentences of
-  reasoning beside the rule in `docs/CONVENTIONS.md`, or in arc42 section 9 when it
-  shapes the whole system. Anything smaller goes in the pull request. "Why did we
-  choose X" reads the docs, then `git log` and the pull request, and answers without
-  writing anything unless asked.
+- **`decide`**: write the why. On a branch with a confirmed ticket link, "record a
+  decision" adds the line to the ticket's Decisions section through
+  `fabflows-tickets:ticket`, which asks the user to re-approve the spec, and writes
+  nothing to `docs/`. With no link, it adds one or two sentences of reasoning beside
+  the rule in `docs/CONVENTIONS.md`, or in arc42 section 9 when it shapes the whole
+  system; anything smaller goes in the pull request. "Why did we choose X" reads the
+  docs, then `git log`, the tickets its `Refs:` trailers name, and the pull request,
+  and answers without writing anything unless asked.
+
+Operational actions that leave no commit (a deploy, a migration, a credential
+rotation, a live script, a skipped check) go in the linked ticket as comments, per
+`fabflows-tickets:ticket`; with no tracker, in the pull request description.
+docs-warden writes neither. It declares no dependency on `fabflows-tickets`, so it
+keeps working in a repository with no tracker.
 
 Repositories under a standard such as IEC 62304 take a further overlay, scaled by
 safety class. It describes document *structure* only: every regulated template
@@ -98,6 +107,17 @@ Each exits non-zero on failure, so CI can gate on it, though nothing wires them
 into CI yet. See the known gap in
 `skills/docs-warden/references/anti-drift.md`.
 
+## Migrating from 1.x
+
+2.0.0 drops the run log. No archetype requires `docs/RUNLOG.md` any more, `init`
+no longer creates it, and `freshness.py` no longer shape-checks or rotates it. A
+leftover `docs/RUNLOG.md` or `docs/runlog/` is not front-matter checked, is still
+scanned by `phi-secrets`, and makes the `legacy-runlog` audit row warn (never fail)
+until it is gone. Move any open entries to the linked ticket as comments, per
+`fabflows-tickets:ticket`, by hand, then delete both, and drop the README's row for
+the run log. A repository that lists `docs/RUNLOG.md` in `extra_files` still has it
+required as a plain file; remove that entry too.
+
 ## Migrating from 0.x
 
 1.0.0 drops the decision ledger. An existing `docs/decisions/` folder is no longer
@@ -125,6 +145,6 @@ real personal data, or secrets.
 
 `evals/` holds a `claude plugin eval` suite for the skills themselves: whether they
 trigger on the right prompts and not on near-misses, and whether a run obeys the
-non-negotiables (never fixes silently, never writes the run log for a doc edit, never
+non-negotiables (never fixes silently, never writes a run log, never
 fakes a lint pass). It spends tokens and never runs under the unit tests. See
 [evals/README.md](evals/README.md) for the commands and the WSL2 requirement.

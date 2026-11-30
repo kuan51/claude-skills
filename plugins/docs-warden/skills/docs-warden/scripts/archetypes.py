@@ -28,7 +28,7 @@ def required_files(config):
 
 ARCHETYPES = {
     "it-tooling": {
-        "files": ["docs/runbook.md", "docs/RUNLOG.md"],
+        "files": ["docs/runbook.md"],
         "unchecked": [
             "a generated command reference (PowerShell comment-based help "
             "export, or terraform-docs)",
@@ -52,7 +52,7 @@ ARCHETYPES = {
         ],
     },
     "firmware": {
-        "files": ["docs/architecture/", "docs/RUNLOG.md"],
+        "files": ["docs/architecture/"],
         "unchecked": [
             "a hardware interface (ICD) section within docs/architecture/",
             "a build-and-flash runbook",

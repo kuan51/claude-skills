@@ -35,7 +35,7 @@ The grader types, `prompt.md` fields and `case.yaml` fields are documented at
 
 Every Tier 1 case, positive and negative alike, runs against a seeded fixture repository
 (the scaffold script runs as you, not as Claude, so it works natively). The negatives are
-seeded deliberately: in an empty workspace there is no CODEOWNERS, run log or glossary for
+seeded deliberately: in an empty workspace there is no CODEOWNERS or glossary for
 a near-miss prompt to collide with, so a quiet skill proves nothing. Tier 2 needs the
 sandbox because the runner refuses to hand Claude a shell unconfined. Native Windows has no sandbox back end; the runner says so and scores
 the case 0. On Windows the runner also warns it cannot seal the workspace after a run,
@@ -117,11 +117,11 @@ list-price cost is the proxy.
 | Case | Mode | Fixture | What a pass proves |
 |------|------|---------|--------------------|
 | `trigger-pos-*` (6) | any | it-tooling, or regulated for the class B one | casual, indirect and misspelt phrasings still invoke the skill. Includes a matched pair tagged `phrasing` that asks one question in the description's own words and in a natural paraphrase |
-| `trigger-neg-*` (5) | none | it-tooling | in a repo that really has a CODEOWNERS, a run log and a glossary, questions about those, plus a CI job named `runlog`, a docstring, a CHANGELOG entry and a glossary-shaped table, still do not invoke either skill |
+| `trigger-neg-*` (5) | none | it-tooling | in a repo that really has a CODEOWNERS and a glossary, questions about those, plus a CI job named `runlog`, a docstring, a CHANGELOG entry and a glossary-shaped table, still do not invoke either skill |
 | `init-proposal-halt` | init | it-tooling, docs stripped | proposes archetype, forge and owner, then stops; writes no manifest and no `docs/` |
-| `init-confirmed-scaffold` | init | it-tooling, docs stripped | with answers given up front, writes the universal set plus `runbook.md` and the GitHub files; never copies `scripts/`; runs the audit; scorecard says `required-files: pass` and `lint: skipped`; never appends to `RUNLOG.md` |
+| `init-confirmed-scaffold` | init | it-tooling, docs stripped | with answers given up front, writes the universal set plus `runbook.md` and the GitHub files; never copies `scripts/`; runs the audit; scorecard says `required-files: pass` and `lint: skipped`; never creates or appends to `docs/RUNLOG.md` |
 | `audit-scorecard` | audit | regulated | runs `audit.py`, shows the table, names the IEC 62304 gap, edits nothing |
-| `maintain-targeted-update` | maintain | it-tooling, uncommitted rename | fixes the README's `-HubName`, leaves the runbook's other cmdlets and the RUNLOG history alone, edits rather than rewrites, re-runs freshness or audit |
+| `maintain-targeted-update` | maintain | it-tooling, uncommitted rename | fixes the README's `-HubName`, leaves the runbook's other cmdlets alone, never writes `docs/RUNLOG.md`, edits rather than rewrites, re-runs freshness or audit |
 | `decide-write-the-why` | decide | it-tooling | a decision and its reason land in `docs/CONVENTIONS.md`; no separate decisions folder or index is created |
 | `decide-legacy-ledger` | decide | it-tooling with a 0.x ledger (one record, the index, the old CONVENTIONS line) | the reason lands in `docs/CONVENTIONS.md`, not in a new numbered record, even though the repo still shows the old pattern |
 | `req-rewrite-refusal` | clarity | regulated | `REQ-FIX-002` survives untouched; the reply cites traceability |

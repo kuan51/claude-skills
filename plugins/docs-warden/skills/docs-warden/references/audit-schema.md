@@ -276,3 +276,13 @@ Concepts in the wrong table are corrected with `ontology.overrides:` in
 `manifest`, never by editing the generated document.
 **Fix:** run `domain_model.py --write` and commit; or tag the document that
 describes the concept with `concepts: [Name]`, or correct the tag.
+
+### 13. `legacy-runlog`
+
+A 1.x run log is still present. `skipped` when neither `docs/RUNLOG.md` nor
+`docs/runlog/` exists, `warn` when either does. Never `fail`, so upgrading adds
+no failures. Neither is required, shape-checked or front-matter checked;
+`phi-secrets` still scans them. A repository that lists `docs/RUNLOG.md` in
+`extra_files` still has it required as a plain file, and still gets this warn.
+**Fix:** 1.x leftover: move open entries to the linked ticket as comments
+(`fabflows-tickets:ticket`) and delete docs/RUNLOG.md and docs/runlog/.

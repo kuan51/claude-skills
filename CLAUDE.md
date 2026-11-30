@@ -103,12 +103,15 @@ Rules that bite here:
 - **Every PR updates the affected documents or says why not.** After a code change, grep `docs/`
   and the plugin READMEs for the paths and symbols you touched (`maintain` mode), propose the
   specific edits, then re-run `audit.py`.
-- **A decision's reason goes beside the rule it explains,** in the README or `docs/` file that
-  states the rule, or in the PR description when it is smaller than that.
+- **A decision's reason goes in the linked ticket's Decisions section** (through
+  `fabflows-tickets:ticket`, which re-approves the spec). With no linked ticket, it goes beside
+  the rule it explains, in the README or `docs/` file that states the rule, or in the PR
+  description when it is smaller than that.
 - **Generated files are never hand-edited:** `docs/architecture/domain-model.md` (see the table in `docs/CONVENTIONS.md`).
-- **This repo keeps no run log** (its archetype is `library`). Operational narrative, such as
-  commands run and checks skipped, goes in the PR description; durable conclusions go beside
-  the rule they explain or in a spec.
+- **This repo keeps no run log file.** An action git cannot see, such as a command run against
+  a live system or a skipped check, goes in the linked ticket as a `PLANNED:` comment and then a
+  `CONFIRMED:`, `FAILED:` or `SKIPPED:` comment, per `fabflows-tickets:ticket`; with no linked
+  ticket, in the PR description. Durable conclusions go beside the rule they explain or in a spec.
 - **CI runs markdownlint, Vale and `audit.py` on every pull request and push to master**
   (`.github/workflows/docs.yml`), from the checkout's own copy of the scripts, so a PR is
   checked by its own version of docs-warden. Vale lints only the Markdown files the PR changes, as pre-commit does.

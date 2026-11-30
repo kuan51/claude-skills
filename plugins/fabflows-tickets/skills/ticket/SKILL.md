@@ -159,7 +159,8 @@ does not count as a spec change.
 ## Keeping it current
 
 The description is edited in place. Never post the spec, a status or a progress note as a
-comment: the only comment is one at close, and only when the outcome differs from the spec.
+comment: the only comments are the Run log and one at close, and only when the outcome
+differs from the spec.
 
 Edit the description only:
 
@@ -174,6 +175,10 @@ Edit the description only:
 
 Before merge, re-read the ticket against the diff. Raise any drift with the user rather than
 editing it away.
+
+## Run log
+
+See `references/run-log.md`.
 
 ## Reviewing ticket text
 
